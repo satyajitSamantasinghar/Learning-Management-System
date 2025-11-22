@@ -64,27 +64,23 @@ const Login = () => {
   };
 
   useEffect(() => {
-    if(registerIsSuccess && registerData){
-      toast.success(registerData.message || "Signup successful.")
-    }
-    if(registerError){
-      toast.error(registerError.data.message || "Signup Failed");
-    }
-    if(loginIsSuccess && loginData){
-      toast.success(loginData.message || "Login successful.");
-      navigate("/");
-    }
-    if(loginError){ 
-      toast.error(loginError.data.message || "login Failed");
-    }
-  }, [
-    loginIsLoading,
-    registerIsLoading,
-    loginData,
-    registerData,
-    loginError,
-    registerError,
-  ]);
+  if (registerIsSuccess && registerData) {
+    toast.success(registerData.message || "Signup successful.");
+  }
+  if (registerError) {
+    // Safely access the error message or provide a helpful default
+    const errorMessage = registerError.data?.message || "Signup failed. Please check your connection and try again.";
+    toast.error(errorMessage);
+  }
+  if (loginIsSuccess && loginData) {
+    toast.success(loginData.message || "Login successful.");
+    navigate("/");
+  }
+  if (loginError) {
+    const errorMessage = loginError.data?.message || "Login failed. Please check your credentials.";
+    toast.error(errorMessage);
+  }
+}, [registerIsSuccess, registerData, registerError, loginIsSuccess, loginData, loginError, navigate]);
 
   return (
     <div className="flex items-center w-full justify-center mt-20">
@@ -98,7 +94,7 @@ const Login = () => {
             <CardHeader>
               <CardTitle>Signup</CardTitle>
               <CardDescription>
-                Create a new account and click signup when you're done.
+                Create a new account and click signup when you are done.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -158,7 +154,7 @@ const Login = () => {
             <CardHeader>
               <CardTitle>Login</CardTitle>
               <CardDescription>
-                Login your password here. After signup, you'll be logged in.
+                Login your password here. After signup, you will be logged in.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
